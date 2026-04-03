@@ -31,11 +31,11 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v3
       with:
-        dotnet-version: 9.0.x
+        dotnet-version: 10.0.x
 
     - name: Build
       shell: pwsh
-      run: dotnet build -c Release .\AspNet.KickStarter.sln
+      run: dotnet build -c Release .\AspNet.KickStarter.slnx
 
     - name: Test AspNet.KickStarter.AddIn.AdditionalConfiguration
       shell: pwsh
@@ -142,7 +142,7 @@ jobs:
         $year = Get-Date -Format 'yyyy'
         $copyright = "`"Copyright © Barry Dunne $year`""
         Write-Host "Packing v$version of $project"
-        dotnet pack /p:PackageVersion=$version /p:AssemblyVersion=$version /p:FileVersion=$version /p:Copyright=$copyright -c Release AspNet.KickStarter.sln --output "${{env.DOTNET_ROOT}}\Package"
+        dotnet pack /p:PackageVersion=$version /p:AssemblyVersion=$version /p:FileVersion=$version /p:Copyright=$copyright -c Release AspNet.KickStarter.slnx --output "${{env.DOTNET_ROOT}}\Package"
 
     - name: Publish
       shell: pwsh
