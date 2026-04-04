@@ -1,6 +1,7 @@
 ﻿using AspNet.KickStarter.Core.Tests.AddIns;
 using AutoFixture;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using NSwag.Generation.AspNetCore;
 using NSwag.Generation.Processors.Security;
@@ -38,6 +39,46 @@ internal class AddInSwaggerTests
         var applicationBuilder = PrivateAccessors.GetApplicationBuilder(app);
         var components = PrivateAccessors.GetComponents(applicationBuilder);
         Assert.That(components, Is.Not.Empty);
+    }
+
+    [Test]
+    public async Task AddInSwagger_sets_cors_header_for_swagger_json_request()
+    {
+        var app = WebApplication.CreateBuilder(Array.Empty<string>()).Build();
+        var sut = new AddInSwagger { WithSwaggerBearerToken = false, WithSwaggerOnlyInDevelopment = false };
+
+        sut.Configure(app, []);
+
+        var applicationBuilder = PrivateAccessors.GetApplicationBuilder(app);
+        var components = PrivateAccessors.GetComponents(applicationBuilder);
+        var middleware = components.Last();
+
+        var context = new DefaultHttpContext();
+        context.Request.Path = "/swagger/swagger.json";
+
+        await middleware(_ => Task.CompletedTask)(context);
+
+        Assert.That(context.Response.Headers["Access-Control-Allow-Origin"].ToString(), Is.EqualTo("*"));
+    }
+
+    [Test]
+    public async Task AddInSwagger_does_not_set_cors_header_for_non_swagger_json_request()
+    {
+        var app = WebApplication.CreateBuilder(Array.Empty<string>()).Build();
+        var sut = new AddInSwagger { WithSwaggerBearerToken = false, WithSwaggerOnlyInDevelopment = false };
+
+        sut.Configure(app, []);
+
+        var applicationBuilder = PrivateAccessors.GetApplicationBuilder(app);
+        var components = PrivateAccessors.GetComponents(applicationBuilder);
+        var middleware = components.Last();
+
+        var context = new DefaultHttpContext();
+        context.Request.Path = "/health";
+
+        await middleware(_ => Task.CompletedTask)(context);
+
+        Assert.That(context.Response.Headers.ContainsKey("Access-Control-Allow-Origin"), Is.False);
     }
 
     [Test]
