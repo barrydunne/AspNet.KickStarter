@@ -24,7 +24,7 @@ internal class ValidationPipelineBehaviorTests
         var result = await sut.Handle(new TestQuery(), Next, CancellationToken.None);
 
         Assert.That(result.Value, Is.EqualTo(nextValue));
-        Task<Result<int>> Next() => Task.FromResult(new Result<int>(nextValue));
+        Task<Result<int>> Next(CancellationToken t = default) => Task.FromResult(new Result<int>(nextValue));
     }
 
     [Test]
@@ -41,7 +41,7 @@ internal class ValidationPipelineBehaviorTests
         var result = await sut.Handle(new TestQuery(), Next, CancellationToken.None);
 
         Assert.That(result.Value, Is.EqualTo(nextValue));
-        Task<Result<int>> Next() => Task.FromResult(new Result<int>(nextValue));
+        Task<Result<int>> Next(CancellationToken t = default) => Task.FromResult(new Result<int>(nextValue));
     }
 
     [Test]
@@ -58,6 +58,6 @@ internal class ValidationPipelineBehaviorTests
         var result = await sut.Handle(new TestQuery(), Next, CancellationToken.None);
 
         Assert.That(result.Error?.ValidationResult, Is.EqualTo(validationResult));
-        Task<Result<int>> Next() => throw new NotImplementedException();
+        Task<Result<int>> Next(CancellationToken t = default) => throw new NotImplementedException();
     }
 }

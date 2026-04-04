@@ -54,7 +54,7 @@ public static class BindExtensions
     /// <param name="func">The function to bind the result.</param>
     /// <returns>The new result.</returns>
     public static Task<Result<TOut>> Bind<TIn, TOut>(this Task<Result<TIn>> result, Func<TIn, Result<TOut>> func)
-        => result.ContinueWith(task => Bind(task.Result, func));
+        => BindAsync(result, func);
 
     /// <summary>
     /// Allows chaining of functions that return a result.
@@ -64,7 +64,7 @@ public static class BindExtensions
     /// <param name="func">The function to bind the result.</param>
     /// <returns>The new result.</returns>
     public static Task<Result> Bind<TIn>(this Task<Result<TIn>> result, Func<TIn, Result> func)
-        => result.ContinueWith(task => Bind(task.Result, func));
+        => BindAsync(result, func);
 
     /// <summary>
     /// Allows chaining of functions that return a result.
@@ -74,7 +74,7 @@ public static class BindExtensions
     /// <param name="func">The function to bind the result.</param>
     /// <returns>The new result.</returns>
     public static Task<Result<TOut>> Bind<TOut>(this Task<Result> result, Func<Result<TOut>> func)
-        => result.ContinueWith(task => Bind(task.Result, func));
+        => BindAsync(result, func);
 
     /// <summary>
     /// Allows chaining of functions that return a result.
@@ -83,7 +83,7 @@ public static class BindExtensions
     /// <param name="func">The function to bind the result.</param>
     /// <returns>The new result.</returns>
     public static Task<Result> Bind(this Task<Result> result, Func<Result> func)
-        => result.ContinueWith(task => Bind(task.Result, func));
+        => BindAsync(result, func);
 
     /// <summary>
     /// Allows chaining of functions that return a result.
@@ -94,7 +94,7 @@ public static class BindExtensions
     /// <param name="func">The function to bind the result.</param>
     /// <returns>The new result.</returns>
     public static Task<Result<TOut>> Bind<TIn, TOut>(this Task<Result<TIn>> result, Func<TIn, Task<Result<TOut>>> func)
-        => result.ContinueWith(task => Bind(task.Result, func)).Unwrap();
+        => BindAsync(result, func);
 
     /// <summary>
     /// Allows chaining of functions that return a result.
@@ -104,7 +104,7 @@ public static class BindExtensions
     /// <param name="func">The function to bind the result.</param>
     /// <returns>The new result.</returns>
     public static Task<Result> Bind<TIn>(this Task<Result<TIn>> result, Func<TIn, Task<Result>> func)
-        => result.ContinueWith(task => Bind(task.Result, func)).Unwrap();
+        => BindAsync(result, func);
 
     /// <summary>
     /// Allows chaining of functions that return a result.
@@ -114,7 +114,7 @@ public static class BindExtensions
     /// <param name="func">The function to bind the result.</param>
     /// <returns>The new result.</returns>
     public static Task<Result<TOut>> Bind<TOut>(this Task<Result> result, Func<Task<Result<TOut>>> func)
-        => result.ContinueWith(task => Bind(task.Result, func)).Unwrap();
+        => BindAsync(result, func);
 
     /// <summary>
     /// Allows chaining of functions that return a result.
@@ -123,7 +123,7 @@ public static class BindExtensions
     /// <param name="func">The function to bind the result.</param>
     /// <returns>The new result.</returns>
     public static Task<Result> Bind(this Task<Result> result, Func<Task<Result>> func)
-        => result.ContinueWith(task => Bind(task.Result, func)).Unwrap();
+        => BindAsync(result, func);
 
     /// <summary>
     /// Allows chaining of functions that return a result.
@@ -164,4 +164,28 @@ public static class BindExtensions
     /// <returns>The new result.</returns>
     public static Task<Result> Bind(this Result result, Func<Task<Result>> func)
         => (result.Error is not null) ? Task.FromResult<Result>(result.Error.Value) : func();
+
+    private static async Task<Result<TOut>> BindAsync<TIn, TOut>(Task<Result<TIn>> result, Func<TIn, Result<TOut>> func)
+        => Bind(await result, func);
+
+    private static async Task<Result> BindAsync<TIn>(Task<Result<TIn>> result, Func<TIn, Result> func)
+        => Bind(await result, func);
+
+    private static async Task<Result<TOut>> BindAsync<TOut>(Task<Result> result, Func<Result<TOut>> func)
+        => Bind(await result, func);
+
+    private static async Task<Result> BindAsync(Task<Result> result, Func<Result> func)
+        => Bind(await result, func);
+
+    private static async Task<Result<TOut>> BindAsync<TIn, TOut>(Task<Result<TIn>> result, Func<TIn, Task<Result<TOut>>> func)
+        => await Bind(await result, func);
+
+    private static async Task<Result> BindAsync<TIn>(Task<Result<TIn>> result, Func<TIn, Task<Result>> func)
+        => await Bind(await result, func);
+
+    private static async Task<Result<TOut>> BindAsync<TOut>(Task<Result> result, Func<Task<Result<TOut>>> func)
+        => await Bind(await result, func);
+
+    private static async Task<Result> BindAsync(Task<Result> result, Func<Task<Result>> func)
+        => await Bind(await result, func);
 }

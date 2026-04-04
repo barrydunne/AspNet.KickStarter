@@ -1,14 +1,10 @@
 <Project>
-
   <Import Project="../src/Directory.Packages.props" />
-
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
-
   <ItemGroup>
-    <PackageVersion Include="Mapster" Version="7.4.0" />
+    <PackageVersion Include="Mapster" Version="10.0.6" />
     <PackageVersion Include="Serilog.Enrichers.Environment" Version="3.0.1" />
   </ItemGroup>
-
 </Project>
