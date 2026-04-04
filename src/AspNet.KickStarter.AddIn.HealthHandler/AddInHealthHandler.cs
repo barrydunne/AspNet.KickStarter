@@ -11,34 +11,34 @@ namespace AspNet.KickStarter;
 internal class AddInHealthHandler : IAddIn
 {
     /// <summary>
-    /// Gets or sets the route for the status endpoint.
+    /// Gets the route for the status endpoint.
     /// </summary>
-    internal required string StatusEndpoint { get; set; }
+    internal required string StatusEndpoint { get; init; }
 
     /// <summary>
-    /// Gets or sets the status endpoint name.
+    /// Gets the status endpoint name.
     /// </summary>
-    internal required string StatusName { get; set; }
+    internal required string StatusName { get; init; }
 
     /// <summary>
-    /// Gets or sets the detailed description of the status endpoint.
+    /// Gets the detailed description of the status endpoint.
     /// </summary>
-    internal required string StatusDescription { get; set; }
+    internal required string StatusDescription { get; init; }
 
     /// <summary>
-    /// Gets or sets the route for the version endpoint.
+    /// Gets the route for the version endpoint.
     /// </summary>
-    internal required string VersionEndpoint { get; set; }
+    internal required string VersionEndpoint { get; init; }
 
     /// <summary>
-    /// Gets or sets the version endpoint name.
+    /// Gets the version endpoint name.
     /// </summary>
-    internal required string VersionName { get; set; }
+    internal required string VersionName { get; init; }
 
     /// <summary>
-    /// Gets or sets the detailed description of the version endpoint.
+    /// Gets the detailed description of the version endpoint.
     /// </summary>
-    internal required string VersionDescription { get; set; }
+    internal required string VersionDescription { get; init; }
 
     /// <inheritdoc/>
     public void Configure(WebApplicationBuilder builder, IReadOnlyCollection<IAddIn> addIns)

@@ -9,9 +9,9 @@ namespace AspNet.KickStarter;
 internal class AddInApplicationConfiguration : IAddIn
 {
     /// <summary>
-    /// Gets or sets the action that will perform custom configuration for the API.
+    /// Gets the action that will perform custom configuration for the API.
     /// </summary>
-    internal required Action<WebApplication> ApplicationConfiguration { get; set; }
+    internal required Action<WebApplication> ApplicationConfiguration { get; init; }
 
     /// <inheritdoc/>
     [ExcludeFromCodeCoverage]

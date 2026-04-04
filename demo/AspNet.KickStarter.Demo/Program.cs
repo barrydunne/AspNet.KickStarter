@@ -40,7 +40,7 @@ void MapEndpoints(WebApplication app)
 {
     app.MapGet<GetDoubleResponse>("/number/double/{value}", "GetDouble", "Get a number doubled. Must be between 0 and 10 inclusive.",
         async (NumberHandler handler, double value)
-            => await handler.GetDoubleAsync(new GetDoubleRequest { Value = value }));
+            => await handler.GetDoubleAsync(new GetDoubleRequest(value)));
 }
 
 void MapTypes()

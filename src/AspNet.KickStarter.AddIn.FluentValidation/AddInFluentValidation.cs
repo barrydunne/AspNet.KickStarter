@@ -11,14 +11,14 @@ namespace AspNet.KickStarter;
 internal class AddInFluentValidation : IAddIn
 {
     /// <summary>
-    /// Gets or sets a type whose assembly to scan for validators.
+    /// Gets a type whose assembly to scan for validators.
     /// </summary>
-    internal required Type Type { get; set; }
+    internal required Type Type { get; init; }
 
     /// <summary>
-    /// Gets or sets the lifetime of the validators.
+    /// Gets the lifetime of the validators.
     /// </summary>
-    internal required ServiceLifetime Lifetime { get; set; }
+    internal required ServiceLifetime Lifetime { get; init; }
 
     /// <summary>
     /// Gets or sets an optional filter that allows certain types to be skipped from registration.
@@ -26,9 +26,9 @@ internal class AddInFluentValidation : IAddIn
     internal Func<AssemblyScanner.AssemblyScanResult, bool>? Filter { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether to include internal validators.
+    /// Gets a value indicating whether to include internal validators.
     /// </summary>
-    internal required bool IncludeInternalTypes { get; set; } = false;
+    internal required bool IncludeInternalTypes { get; init; } = false;
 
     /// <inheritdoc/>
     public void Configure(WebApplicationBuilder builder, IReadOnlyCollection<IAddIn> addIns)

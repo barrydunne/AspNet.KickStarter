@@ -9,9 +9,9 @@ namespace AspNet.KickStarter;
 internal class AddInEndpoints : IAddIn
 {
     /// <summary>
-    /// Gets or sets the action that will map the endpoints for the API.
+    /// Gets the action that will map the endpoints for the API.
     /// </summary>
-    internal required Action<WebApplication> Endpoints { get; set; }
+    internal required Action<WebApplication> Endpoints { get; init; }
 
     /// <inheritdoc/>
     [ExcludeFromCodeCoverage]

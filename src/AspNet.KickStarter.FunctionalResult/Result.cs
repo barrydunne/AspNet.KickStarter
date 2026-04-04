@@ -3,15 +3,15 @@
 /// <summary>
 /// Represents the result of an operation, either success or an error.
 /// </summary>
-public readonly struct Result : IResult
+public readonly record struct Result : IResult
 {
     /// <summary>
-    /// Initializes a new instance of the <see cref="Result"/> struct with a successful result.
+    /// Initializes a new instance of the <see cref="Result"/> class.
     /// </summary>
     public Result() => Error = null;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Result"/> struct with an error result.
+    /// Initializes a new instance of the <see cref="Result"/> class.
     /// </summary>
     /// <param name="error">The error details.</param>
     public Result(Error error) => Error = error;

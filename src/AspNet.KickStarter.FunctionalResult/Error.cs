@@ -6,10 +6,10 @@ namespace AspNet.KickStarter.FunctionalResult;
 /// <summary>
 /// Represents a failed operation.
 /// </summary>
-public readonly struct Error
+public readonly record struct Error
 {
     /// <summary>
-    /// Initializes a new instance of the <see cref="Error"/> struct from an <see cref="Exception"/>.
+    /// Initializes a new instance of the <see cref="Error"/> class.
     /// </summary>
     /// <param name="message">The error message.</param>
     public Error(string message)
@@ -20,7 +20,7 @@ public readonly struct Error
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Error"/> struct from an <see cref="Exception"/>.
+    /// Initializes a new instance of the <see cref="Error"/> class.
     /// </summary>
     /// <param name="exception">The exception for the error.</param>
     public Error(Exception exception)
@@ -31,7 +31,7 @@ public readonly struct Error
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Error"/> struct from a <see cref="ValidationResult"/>.
+    /// Initializes a new instance of the <see cref="Error"/> class.
     /// </summary>
     /// <param name="validationResult">The validation result for the error.</param>
     public Error(ValidationResult validationResult)

@@ -46,7 +46,7 @@ internal class AddInHealthHandlerTests
         
         var datasources = PrivateAccessors.GetDataSources(app).FirstOrDefault(_ => typeof(EndpointDataSource).IsAssignableFrom(_.GetType()));
         var endpoints = PrivateAccessors.GetRouteEntries(datasources!);
-        Assert.That(endpoints.ConvertAll(_ => _.RoutePattern?.RawText), Is.EquivalentTo(new[] { sut.StatusEndpoint, sut.VersionEndpoint }));
+        Assert.That(endpoints.ConvertAll(_ => _.RoutePattern?.RawText), Is.EquivalentTo([sut.StatusEndpoint, sut.VersionEndpoint]));
     }
 
     [Test]

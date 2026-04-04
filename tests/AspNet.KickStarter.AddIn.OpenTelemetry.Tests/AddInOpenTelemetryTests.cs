@@ -209,7 +209,7 @@ internal class AddInOpenTelemetryTests
         var configType = services!.FirstOrDefault(_ => _.ServiceType.FullName == "OpenTelemetry.Trace.IConfigureTracerProviderBuilder")!.ServiceType;
         var configs = sp!.GetServices(configType!);
         var config = configs.LastOrDefault();
-        config!.GetType().GetMethod("ConfigureBuilder", new[] { typeof(IServiceProvider), typeof(TracerProviderBuilder) })!.Invoke(config, [sp, sdk]);
+        config!.GetType().GetMethod("ConfigureBuilder", [typeof(IServiceProvider), typeof(TracerProviderBuilder)])!.Invoke(config, [sp, sdk]);
         var processors = sdkType.GetProperty("Processors")!.GetValue(sdk) as List<BaseProcessor<Activity>>;
         var processor = processors!.First();
         var exporter = processor.GetType().GetField("exporter", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(processor);
@@ -267,7 +267,7 @@ internal class AddInOpenTelemetryTests
         var configType = services!.FirstOrDefault(_ => _.ServiceType.FullName == "OpenTelemetry.Metrics.IConfigureMeterProviderBuilder")!.ServiceType;
         var configs = sp!.GetServices(configType!);
         var config = configs.LastOrDefault();
-        config!.GetType().GetMethod("ConfigureBuilder", new[] { typeof(IServiceProvider), typeof(MeterProviderBuilder) })!.Invoke(config, [sp, sdk]);
+        config!.GetType().GetMethod("ConfigureBuilder", [typeof(IServiceProvider), typeof(MeterProviderBuilder)])!.Invoke(config, [sp, sdk]);
         var readers = sdkType.GetProperty("Readers")!.GetValue(sdk) as List<MetricReader>;
         var reader = readers!.First();
         var exporter = reader.GetType().GetField("exporter", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(reader);

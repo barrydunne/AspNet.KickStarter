@@ -9,9 +9,9 @@ namespace AspNet.KickStarter;
 internal class AddInServices : IAddIn
 {
     /// <summary>
-    /// Gets or sets the action that will register the services for the API.
+    /// Gets the action that will register the services for the API.
     /// </summary>
-    internal required Action<WebApplicationBuilder> RegisterServices { get; set; }
+    internal required Action<WebApplicationBuilder> RegisterServices { get; init; }
 
     /// <inheritdoc/>
     public void Configure(WebApplicationBuilder builder, IReadOnlyCollection<IAddIn> addIns) => RegisterServices.Invoke(builder);

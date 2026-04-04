@@ -4,10 +4,10 @@
 /// Represents the result of an operation, either success with a value or an error.
 /// </summary>
 /// <typeparam name="TSuccess">The successful value type.</typeparam>
-public readonly struct Result<TSuccess> : IResult
+public readonly record struct Result<TSuccess> : IResult
 {
     /// <summary>
-    /// Initializes a new instance of the <see cref="Result{TSuccess}"/> struct with a successful result.
+    /// Initializes a new instance of the <see cref="Result{TSuccess}"/> class.
     /// </summary>
     /// <param name="value">The successful value.</param>
     public Result(TSuccess value)
@@ -17,7 +17,7 @@ public readonly struct Result<TSuccess> : IResult
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Result{TSuccess}"/> struct with an error result.
+    /// Initializes a new instance of the <see cref="Result{TSuccess}"/> class.
     /// </summary>
     /// <param name="error">The error details.</param>
     public Result(Error error)
@@ -33,7 +33,7 @@ public readonly struct Result<TSuccess> : IResult
     public readonly bool IsError => Error is not null;
 
     /// <summary>
-    /// Gets the va;ie if the result was successful.
+    /// Gets the value if the result was successful.
     /// </summary>
     public TSuccess Value { get; }
 

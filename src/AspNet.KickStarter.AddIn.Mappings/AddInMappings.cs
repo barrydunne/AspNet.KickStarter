@@ -9,9 +9,9 @@ namespace AspNet.KickStarter;
 internal class AddInMappings : IAddIn
 {
     /// <summary>
-    /// Gets or sets the action that will configure the type mappings.
+    /// Gets the action that will configure the type mappings.
     /// </summary>
-    internal required Action Mapper { get; set; }
+    internal required Action Mapper { get; init; }
 
     /// <inheritdoc/>
     [ExcludeFromCodeCoverage]
