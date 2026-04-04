@@ -1,11 +1,18 @@
 <Solution>
   <Folder Name="/Demo/">
+    <File Path="demo/Directory.Packages.props" />
     <Project Path="demo/AspNet.KickStarter.Demo.DockerCompose/AspNet.KickStarter.Demo.DockerCompose.dcproj">
       <Build />
     </Project>
     <Project Path="demo/AspNet.KickStarter.Demo/AspNet.KickStarter.Demo.csproj" />
   </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="src/Directory.Build.props" />
+    <File Path="src/Directory.Packages.props" />
+  </Folder>
   <Folder Name="/Tests/">
+    <File Path="tests/Directory.Build.props" />
+    <File Path="tests/Directory.Packages.props" />
     <Project Path="tests/AspNet.KickStarter.AddIn.AdditionalConfiguration.Tests/AspNet.KickStarter.AddIn.AdditionalConfiguration.Tests.csproj" />
     <Project Path="tests/AspNet.KickStarter.AddIn.ApplicationConfiguration.Tests/AspNet.KickStarter.AddIn.ApplicationConfiguration.Tests.csproj" />
     <Project Path="tests/AspNet.KickStarter.AddIn.Endpoints.Tests/AspNet.KickStarter.AddIn.Endpoints.Tests.csproj" />

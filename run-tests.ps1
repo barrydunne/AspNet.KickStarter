@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param (
     [Parameter(Mandatory = $true)]
-    [ValidateSet('net8.0', 'net9.0')]
+    [ValidateSet('net8.0', 'net9.0', 'net10.0')]
     [string]
     $Framework
 )

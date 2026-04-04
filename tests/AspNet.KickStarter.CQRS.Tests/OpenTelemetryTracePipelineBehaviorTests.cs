@@ -23,7 +23,7 @@ internal class TracePipelineBehaviorTests
         var result = await sut.Handle(new TestQuery(), Next, CancellationToken.None);
 
         Assert.That(result.Value, Is.EqualTo(nextValue));
-        Task<Result<int>> Next() => Task.FromResult(new Result<int>(nextValue));
+        Task<Result<int>> Next(CancellationToken t = default) => Task.FromResult(new Result<int>(nextValue));
     }
 
     [Test]
@@ -38,6 +38,6 @@ internal class TracePipelineBehaviorTests
 
         Assert.That(result.Value, Is.EqualTo(nextValue));
         mockTraceActivity.Received(1).StartActivity($"{nameof(TestQuery)} handler");
-        Task<Result<int>> Next() => Task.FromResult(new Result<int>(nextValue));
+        Task<Result<int>> Next(CancellationToken t = default) => Task.FromResult(new Result<int>(nextValue));
     }
 }
