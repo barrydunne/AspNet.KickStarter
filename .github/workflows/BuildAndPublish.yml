@@ -26,10 +26,10 @@ jobs:
     steps:
 
     - name: Checkout
-      uses: actions/checkout@v3
+      uses: actions/checkout@v6
 
     - name: Setup .NET
-      uses: actions/setup-dotnet@v3
+      uses: actions/setup-dotnet@v5
       with:
         dotnet-version: 10.0.x
 
@@ -122,7 +122,7 @@ jobs:
         dotnet test .\tests\AspNet.KickStarter.Tracing.Tests\AspNet.KickStarter.Tracing.Tests.csproj -c Release --no-build --framework net10.0 -l "console;verbosity=normal" --results-directory:"$workspace/TestResults" /p:CollectCoverage=true /p:CoverletOutputFormat=opencover /p:CoverletOutput="$workspace/TestResults/tr.xml" /p:Include=[AspNet.KickStarter.Tracing]* /p:ExcludeByFile="**/*OpenApiXmlCommentSupport.generated.cs" /p:Threshold=100
 
     - name: Report Generator
-      uses: danielpalme/ReportGenerator-GitHub-Action@5.1.26
+      uses: danielpalme/ReportGenerator-GitHub-Action@5.5.4
       with:
         reports: TestResults/aiadc.net10.0.xml;TestResults/aiapc.net10.0.xml;TestResults/aie.net10.0.xml;TestResults/aifv.net10.0.xml;TestResults/aihh.net10.0.xml;TestResults/aim.net10.0.xml;TestResults/aiot.net10.0.xml;TestResults/aisl.net10.0.xml;TestResults/aisv.net10.0.xml;TestResults/aisw.net10.0.xml;TestResults/core.net10.0.xml;TestResults/core.net10.0.xml;TestResults/cqrs.net10.0.xml;TestResults/func.net10.0.xml;TestResults/tr.net10.0.xml
         targetdir: TestResults/CoverageReport
